@@ -1,0 +1,62 @@
+{
+  "app": {
+    "name": "Unified Chat",
+    "locale": "zh-TW",
+    "theme": "dark",
+    "mode": "prototype",
+    "description": "Discord 與 Instagram 訊息整合介面原型"
+  },
+  "platforms": {
+    "discord": {
+      "enabled": true,
+      "display_name": "Discord",
+      "auth_method": "OAuth2 + Discord Bot",
+      "required_server_components": [
+        "OAuth callback",
+        "Bot gateway or supported API integration",
+        "permission checks"
+      ],
+      "notes": "依照 Discord Developer Portal、Bot 權限及 API 條款實作。"
+    },
+    "instagram": {
+      "enabled": true,
+      "display_name": "Instagram",
+      "auth_method": "Meta OAuth / Instagram Messaging API",
+      "required_server_components": [
+        "Meta app",
+        "Webhook endpoint",
+        "token storage",
+        "required permissions and account eligibility"
+      ],
+      "notes": "Instagram 私訊 API 有帳號類型、權限審查與使用情境限制，並非所有個人帳號都能任意讀取或傳送私訊。"
+    }
+  },
+  "ui": {
+    "left_navigation": [
+      "all_messages",
+      "discord",
+      "instagram",
+      "saved",
+      "settings"
+    ],
+    "conversation_sections": [
+      "groups",
+      "direct_messages"
+    ],
+    "features": [
+      "conversation_search",
+      "platform_filter",
+      "unread_badges",
+      "message_composer",
+      "conversation_details"
+    ],
+    "responsive": true
+  },
+  "backend": {
+    "database": "PostgreSQL 14+",
+    "schema_file": "database.sql",
+    "token_storage": "encrypted server-side only",
+    "webhook_validation": "required",
+    "prototype_uses_mock_data": true
+  }
+}

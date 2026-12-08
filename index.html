@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unified — 跨平台訊息中心</title>
+<style>
+:root{--bg:#17191f;--rail:#20232b;--side:#252832;--panel:#2d313d;--panel2:#343947;--line:#414653;--text:#f2f3f5;--muted:#a2a8b5;--accent:#8b9cff;--green:#55c995;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,"Noto Sans TC",system-ui,sans-serif;height:100vh;overflow:hidden}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{height:100vh;display:grid;grid-template-columns:70px 265px minmax(320px,1fr) 265px;background:var(--bg)}
+.rail{background:#1d2027;display:flex;align-items:center;flex-direction:column;padding:14px 0;gap:12px;border-right:1px solid #ffffff08}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#778cff,#a78bfa);display:grid;place-items:center;font-weight:900;font-size:20px;margin-bottom:10px}
+.railbtn{width:42px;height:42px;border-radius:14px;background:#303440;color:#aeb5c4;font-size:17px;display:grid;place-items:center;position:relative;transition:.18s}
+.railbtn:hover,.railbtn.active{background:#586be0;color:white;border-radius:12px}.railbtn.active:before{content:"";position:absolute;left:-14px;width:4px;height:22px;border-radius:0 5px 5px 0;background:#aab5ff}
+.railbottom{margin-top:auto}.sidebar{background:var(--side);border-right:1px solid #ffffff08;display:flex;flex-direction:column;min-width:0}
+.workspace{height:64px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0b;font-weight:750;font-size:16px}
+.workspace small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}.iconbtn{background:transparent;color:var(--muted);font-size:18px;padding:6px;border-radius:8px}.iconbtn:hover{background:#ffffff10;color:white}
+.search{margin:14px 12px 10px;position:relative}.search input{width:100%;background:#1e2129;border:1px solid transparent;border-radius:9px;padding:10px 12px 10px 34px;color:white;outline:none}.search input:focus{border-color:#7989ef}.search span{position:absolute;left:11px;top:8px;color:#8790a0}
+.section{padding:9px 12px 5px;color:#939aaa;font-size:11px;font-weight:800;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center}
+.filters{display:flex;gap:6px;padding:4px 12px 10px}.filter{font-size:11px;padding:5px 9px;border-radius:20px;background:#343947;color:#b9bfca}.filter.active{background:#586be0;color:white}
+.list{overflow:auto;padding:0 8px 12px}.item{width:100%;display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:9px;text-align:left;background:transparent;margin:2px 0}.item:hover{background:#ffffff09}.item.active{background:#3b4151}.avatar{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,#687de8,#a78bfa);color:white;position:relative}.avatar.square{border-radius:12px}.avatar.ig{background:linear-gradient(135deg,#f9a34b,#e84b87,#8959cf)}.dot{position:absolute;width:10px;height:10px;border:2px solid var(--side);background:var(--green);border-radius:50%;right:-1px;bottom:0}
+.itemmain{min-width:0;flex:1}.itemtop{display:flex;justify-content:space-between;gap:5px}.itemname{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-size:10px;color:#8e96a5;white-space:nowrap}.preview{font-size:11px;color:#9da4b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.unread{background:#7789f4;color:white;border-radius:20px;font-size:10px;padding:2px 6px}
+.main{display:flex;flex-direction:column;min-width:0;background:#2b2f39}.chathead{height:64px;display:flex;align-items:center;padding:0 22px;border-bottom:1px solid #ffffff0b;gap:12px}.chathead .title{font-weight:750;font-size:15px}.chathead .sub{color:var(--muted);font-size:11px}.headactions{margin-left:auto;display:flex;gap:8px}.platformtag{font-size:10px;border-radius:5px;padding:4px 7px;background:#41485a;color:#dce1ff}
+.messages{flex:1;overflow:auto;padding:24px clamp(16px,4vw,56px);display:flex;flex-direction:column;gap:18px}.date{text-align:center;color:#8790a0;font-size:10px;display:flex;align-items:center;gap:12px}.date:before,.date:after{content:"";height:1px;background:#454b58;flex:1}
+.msg{display:flex;gap:11px;max-width:820px}.msg.own{align-self:flex-end;flex-direction:row-reverse}.msg .avatar{width:34px;height:34px}.bubblewrap{min-width:0}.msgmeta{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.msgname{font-weight:700;font-size:12px}.msgtime{font-size:10px;color:#858d9d}.source{font-size:9px;color:#aeb8ff;background:#41485b;padding:2px 5px;border-radius:4px}.bubble{background:#383d49;padding:10px 13px;border-radius:4px 13px 13px 13px;color:#e7e9ef;max-width:min(620px,65vw);line-height:1.6;overflow-wrap:anywhere}.own .bubble{background:#4d5eb8;border-radius:13px 4px 13px 13px}.bubble img{max-width:220px;border-radius:8px;display:block;margin-top:7px}
+.composer{padding:12px 22px 18px}.composebox{background:#383d49;border:1px solid #454b59;border-radius:12px;display:flex;align-items:flex-end;padding:9px 10px;gap:8px}.composebox textarea{flex:1;background:transparent;color:white;border:0;resize:none;outline:none;min-height:28px;max-height:100px;padding:5px}.composebox textarea::placeholder{color:#9299a7}.send{background:#7183f0;border-radius:9px;padding:8px 13px;font-weight:700}.send:hover{background:#8392ff}.hint{color:#777f8e;font-size:10px;margin:7px 4px 0}
+.right{background:#252832;border-left:1px solid #ffffff0b;padding:20px 16px;overflow:auto}.profile{text-align:center;padding:12px 0 20px;border-bottom:1px solid #ffffff10}.profile .avatar{width:72px;height:72px;font-size:24px;margin:0 auto 12px}.profile h3{margin:0 0 3px;font-size:15px}.profile p{margin:0;color:var(--muted);font-size:11px}.rightsection{padding:18px 2px 4px}.rightsection h4{font-size:11px;color:#9ba3b2;letter-spacing:.08em;margin:0 0 12px}.detailrow{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:7px 0;color:#c9ced8}.detailrow span:last-child{color:#929aaa;text-align:right}.connect{width:100%;padding:10px;border-radius:9px;background:#394052;color:#dce2ff;text-align:left;margin:5px 0;font-size:11px}.connect b{float:right;color:#9ba9ff}.connect:hover{background:#454d62}
+.empty{margin:auto;text-align:center;color:#aab1be}.empty .big{font-size:42px;margin-bottom:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e9edff;color:#252a3b;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;display:none;z-index:5}
+@media(max-width:1000px){.app{grid-template-columns:62px 235px minmax(300px,1fr)}.right{display:none}}
+@media(max-width:650px){body{overflow:auto}.app{height:100dvh;grid-template-columns:56px minmax(0,1fr)}.sidebar{display:none}.main{grid-column:2}.chathead{padding:0 12px}.messages{padding:18px 12px}.composer{padding:10px}.bubble{max-width:75vw}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail">
+    <div class="logo">U</div>
+    <button class="railbtn active" title="所有訊息">✉</button>
+    <button class="railbtn" title="Discord" onclick="setPlatform('Discord')">◈</button>
+    <button class="railbtn" title="Instagram" onclick="setPlatform('Instagram')">◎</button>
+    <button class="railbtn" title="已收藏" onclick="toast('收藏功能可在正式版加入')">☆</button>
+    <div class="railbottom"><button class="railbtn" title="設定" onclick="toast('設定面板示意')">⚙</button></div>
+  </nav>
+  <aside class="sidebar">
+    <div class="workspace"><div>Unified Chat<small>跨平台訊息中心</small></div><button class="iconbtn" onclick="toast('新增工作區')">＋</button></div>
+    <div class="search"><span>⌕</span><input id="search" placeholder="搜尋對話…" oninput="renderList()"></div>
+    <div class="section">訊息來源 <button class="iconbtn" onclick="setPlatform('全部')">⌄</button></div>
+    <div class="filters">
+      <button class="filter active" data-filter="全部" onclick="setPlatform('全部')">全部</button>
+      <button class="filter" data-filter="Discord" onclick="setPlatform('Discord')">Discord</button>
+      <button class="filter" data-filter="Instagram" onclick="setPlatform('Instagram')">Instagram</button>
+    </div>
+    <div class="section">群組頻道 <button class="iconbtn" onclick="toast('新增群組')">＋</button></div>
+    <div class="list" id="groups"></div>
+    <div class="section">私人訊息 <button class="iconbtn" onclick="toast('新增私人對話')">＋</button></div>
+    <div class="list" id="dms"></div>
+  </aside>
+  <main class="main">
+    <header class="chathead">
+      <div class="avatar square" id="headAvatar">#</div>
+      <div><div class="title" id="chatTitle">專案討論</div><div class="sub" id="chatSub">Discord · 12 位成員</div></div>
+      <span class="platformtag" id="platformTag">DISCORD</span>
+      <div class="headactions"><button class="iconbtn" onclick="toast('搜尋目前對話')">⌕</button><button class="iconbtn" onclick="toast('通知設定')">♧</button><button class="iconbtn" onclick="toast('更多選項')">•••</button></div>
+    </header>
+    <section class="messages" id="messages"></section>
+    <footer class="composer">
+      <div class="composebox"><button class="iconbtn" onclick="toast('附件功能需串接後端')">＋</button><textarea id="messageInput" rows="1" placeholder="傳送訊息……" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea><button class="send" onclick="sendMessage()">傳送</button></div>
+      <div class="hint">Enter 傳送 · Shift + Enter 換行　|　目前為介面展示模式</div>
+    </footer>
+  </main>
+  <aside class="right">
+    <div class="profile"><div class="avatar" id="profileAvatar">P</div><h3 id="profileName">專案討論</h3><p id="profileDesc">Discord 頻道</p></div>
+    <div class="rightsection"><h4>對話資訊</h4><div class="detailrow"><span>平台</span><span id="detailPlatform">Discord</span></div><div class="detailrow"><span>類型</span><span id="detailType">群組頻道</span></div><div class="detailrow"><span>未讀訊息</span><span id="detailUnread">2 則</span></div></div>
+    <div class="rightsection"><h4>已連結平台</h4><button class="connect" onclick="toast('正式串接需完成 Discord OAuth 與 Bot 設定')">◈ Discord <b>設定 →</b></button><button class="connect" onclick="toast('Instagram 訊息 API 需符合 Meta 帳號與權限條件')">◎ Instagram <b>設定 →</b></button></div>
+    <div class="rightsection"><h4>小提醒</h4><p style="font-size:11px;color:#929aaa;line-height:1.7">這份原型使用示範資料。連接真實帳號需要安全的後端服務、OAuth 授權及平台 API 權限。</p></div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const conversations=[
+{id:'g1',name:'專案討論',type:'group',platform:'Discord',avatar:'#',preview:'王小明：專案進度更新了！',time:'14:25',unread:2,members:12,desc:'網站開發專案的討論頻道',messages:[
+{user:'王小明',avatar:'王',time:'14:20',text:'大家好，專案進度更新了！首頁的主要版型已經完成，大家可以看看。',platform:'Discord'},
+{user:'李小華',avatar:'李',time:'14:22',text:'看起來很不錯，我晚點會補上使用者流程。',platform:'Discord'},
+{user:'你',avatar:'你',time:'14:23',text:'收到，我會一起確認整體操作體驗。',platform:'Discord',own:true},
+{user:'陳同學',avatar:'陳',time:'14:25',text:'記得把手機版的排版也納入測試喔！',platform:'Discord'}]},
+{id:'g2',name:'設計交流',type:'group',platform:'Discord',avatar:'✦',preview:'Mina：我放了新版配色',time:'昨天',unread:0,members:8,desc:'UI / UX 設計分享',messages:[{user:'Mina',avatar:'M',time:'昨天',text:'我放了新版配色提案，大家有空幫忙看一下。',platform:'Discord'}]},
+{id:'g3',name:'IG 好友群',type:'group',platform:'Instagram',avatar:'◎',preview:'Amy：週末要不要出去？',time:'12:08',unread:1,members:5,desc:'Instagram 群組對話',messages:[{user:'Amy',avatar:'A',time:'12:08',text:'週末要不要出去？好久沒一起聚聚了！',platform:'Instagram'}]},
+{id:'d1',name:'王小明',type:'dm',platform:'Discord',avatar:'王',preview:'等等把連結傳給你',time:'14:10',unread:0,desc:'Discord 私人訊息',messages:[{user:'王小明',avatar:'王',time:'14:10',text:'等等把連結傳給你。',platform:'Discord'}]},
+{id:'d2',name:'Amy Chen',type:'dm',platform:'Instagram',avatar:'A',preview:'限時動態回覆：好漂亮！',time:'13:42',unread:3,desc:'Instagram 私人訊息',messages:[{user:'Amy Chen',avatar:'A',time:'13:42',text:'限時動態回覆：好漂亮！',platform:'Instagram'},{user:'你',avatar:'你',time:'13:44',text:'謝謝！那天的風景真的很棒。',platform:'Instagram',own:true}]},
+{id:'d3',name:'李小華',type:'dm',platform:'Discord',avatar:'李',preview:'文件我看過了',time:'昨天',unread:0,desc:'Discord 私人訊息',messages:[{user:'李小華',avatar:'李',time:'昨天',text:'文件我看過了，沒有問題。',platform:'Discord'}]},
+{id:'d4',name:'Kevin',type:'dm',platform:'Instagram',avatar:'K',preview:'傳送了一張照片',time:'週一',unread:0,desc:'Instagram 私人訊息',messages:[{user:'Kevin',avatar:'K',time:'週一',text:'這張照片拍得如何？',platform:'Instagram'}]}
+];
+let activeId='g1',activeFilter='全部';
+function current(){return conversations.find(c=>c.id===activeId)}
+function setPlatform(p){activeFilter=p;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===p));renderList()}
+function renderList(){const q=document.getElementById('search').value.toLowerCase();const filtered=conversations.filter(c=>(activeFilter==='全部'||c.platform===activeFilter)&&(`${c.name} ${c.preview}`.toLowerCase().includes(q)));['group','dm'].forEach(type=>{document.getElementById(type==='group'?'groups':'dms').innerHTML=filtered.filter(c=>c.type===type).map(c=>`<button class="item ${c.id===activeId?'active':''}" onclick="selectChat('${c.id}')"><div class="avatar ${c.platform==='Instagram'?'ig':'square'}">${c.avatar}</div><div class="itemmain"><div class="itemtop"><span class="itemname">${c.name}</span><span class="time">${c.time}</span></div><div class="preview">${c.platform==='Instagram'?'◎':'◈'} ${c.preview}</div></div>${c.unread?`<span class="unread">${c.unread}</span>`:''}</button>`).join('')||'<div style="padding:10px;color:#858d9d;font-size:11px">沒有符合的對話</div>'})}
+function selectChat(id){activeId=id;const c=current();c.unread=0;document.getElementById('chatTitle').textContent=c.name;document.getElementById('chatSub').textContent=`${c.platform} · ${c.type==='group'?c.members+' 位成員':'私人訊息'}`;document.getElementById('headAvatar').textContent=c.avatar;document.getElementById('headAvatar').className='avatar '+(c.platform==='Instagram'?'ig':'square');document.getElementById('platformTag').textContent=c.platform.toUpperCase();document.getElementById('profileAvatar').textContent=c.avatar;document.getElementById('profileAvatar').className='avatar '+(c.platform==='Instagram'?'ig':'');document.getElementById('profileName').textContent=c.name;document.getElementById('profileDesc').textContent=c.desc;document.getElementById('detailPlatform').textContent=c.platform;document.getElementById('detailType').textContent=c.type==='group'?'群組頻道':'私人訊息';document.getElementById('detailUnread').textContent='0 則';renderMessages();renderList()}
+function renderMessages(){const c=current();const el=document.getElementById('messages');el.innerHTML='<div class="date">今天</div>'+c.messages.map(m=>`<div class="msg ${m.own?'own':''}"><div class="avatar ${m.platform==='Instagram'?'ig':''}">${m.avatar}</div><div class="bubblewrap"><div class="msgmeta"><span class="msgname">${m.user}</span><span class="msgtime">${m.time}</span><span class="source">${m.platform}</span></div><div class="bubble">${escapeHtml(m.text).replace(/\\n/g,'<br>')}</div></div></div>`).join('');el.scrollTop=el.scrollHeight}
+function escapeHtml(s){return s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function sendMessage(){const input=document.getElementById('messageInput'),text=input.value.trim();if(!text)return;const c=current();c.messages.push({user:'你',avatar:'你',time:new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}),text,platform:c.platform,own:true});c.preview='你：'+text;c.time='現在';input.value='';renderMessages();renderList();toast('已加入本機展示對話；尚未傳送至平台')}
+let toastTimer;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2800)}
+renderList();selectChat('g1');
+</script>
+</body>
+</html>
